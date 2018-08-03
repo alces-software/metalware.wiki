@@ -40,7 +40,7 @@ Now reboot your server:
 
     init 6  
 
-## Copy your Private Key to your vmhost machine
+## Copy your Private Key to your VMhost Instance
 
 This will allow you to access your the machines in your cluster from your vmhost.  
 
