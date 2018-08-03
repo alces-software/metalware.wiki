@@ -24,8 +24,8 @@ A Login Instance will be the instance that users log in to when connecting to th
   
 This will require root privileges:  
   
-`sudo su -`  
+    `sudo su -`  
   
-`yum -y groupinstall "Virtualization Host"`  
-`yum -y groupinstall "Virtualization Tools"`  
-`yum -y install virt-install`  
+    `yum -y groupinstall "Virtualization Host"`  
+    `yum -y groupinstall "Virtualization Tools"`  
+    `yum -y install virt-install`  
