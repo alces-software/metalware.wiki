@@ -44,7 +44,11 @@ Now reboot your server:
 
 This will allow you to access your the machines in your cluster from your vmhost.  
 
+Copy your private key to your vmhost instance:
+
     scp <your_private_key> centos@<your instance's public ip address>:/tmp
+
+Move your private key into the correect location and make sure it has the correct ownership and permisions set.
 
     mv /tmp/aws_ireland /root/.ssh/id_rsa 
     chown root:root /root/.ssh/id_rsa 
