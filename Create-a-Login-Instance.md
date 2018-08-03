@@ -17,7 +17,7 @@ A Login Instance will be the instance that users log in to when connecting to th
   
    Once connected you should see a prompt:  
   
-    `[centos@ip-<your ip address> ~]$`
+    `[centos@ip-<your instance's public ip address> ~]$`
   
   
 ## Install Virtualisation Packages  
@@ -38,4 +38,14 @@ Enable the libvirtd service:
 
 Now reboot your server:
 
-    init 6
+    init 6  
+
+## Copy your Private Key to your vmhost machine
+
+This will allow you to access your the machines in your cluster from your vmhost.  
+
+scp <your_private_key> centos@<your instance's public ip address>:/tmp
+
+`mv /tmp/aws_ireland /root/.ssh/id_rsa  `
+`chown root:root /root/.ssh/id_rsa  `
+`chmod 600 /root/.ssh/id_rsa  `
