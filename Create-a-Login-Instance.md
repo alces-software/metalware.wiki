@@ -2,7 +2,7 @@
   
 A Login Instance will be the what users will log in to when connecting to the cluster.
 
-## Obtaining Images
+## Obtaining Virtual Machine Images
 
 Create a directory to store the Virtual Machine images:
 
