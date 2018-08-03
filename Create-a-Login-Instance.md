@@ -44,7 +44,7 @@ Now reboot your server:
 
 This will allow you to access your the machines in your cluster from your vmhost.  
 
-scp <your_private_key> centos@<your instance's public ip address>:/tmp
+    scp <your_private_key> centos@<your instance's public ip address>:/tmp
 
     mv /tmp/aws_ireland /root/.ssh/id_rsa 
     chown root:root /root/.ssh/id_rsa 
