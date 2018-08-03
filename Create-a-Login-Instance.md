@@ -13,11 +13,11 @@ A Login Instance will be the instance that users log in to when connecting to th
   
    If your private key is located elsewhere, use the following command:  
   
-   ssh -i <your private key> centos@34.245.124.171  
+   `ssh -i <your private key> centos@34.245.124.171`  
   
    Once connected you should see a prompt:  
   
-   [centos@ip-<your ip address> ~]$  
+    `[centos@ip-<your ip address> ~]$`
   
   
 ## Install Virtualisation Packages  
@@ -26,6 +26,7 @@ This will require root privileges:
   
     `sudo su -`  
   
+
     `yum -y groupinstall "Virtualization Host"`  
     `yum -y groupinstall "Virtualization Tools"`  
     `yum -y install virt-install`  
