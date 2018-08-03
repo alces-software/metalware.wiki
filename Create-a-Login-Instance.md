@@ -31,3 +31,11 @@ Now install the necessary packages:
     yum -y groupinstall "Virtualization Host"
     yum -y groupinstall "Virtualization Tools"
     yum -y install virt-install 
+
+Enable the libvirtd service:
+
+    systemctl enable libvirtd
+
+Now reboot your server:
+
+    init 6
