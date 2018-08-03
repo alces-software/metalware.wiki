@@ -25,7 +25,9 @@ A Login Instance will be the instance that users log in to when connecting to th
 This will require root privileges:  
   
     sudo su -
- 
+
+Now install the necessary packages:
+
     yum -y groupinstall "Virtualization Host"
     yum -y groupinstall "Virtualization Tools"`  
     yum -y install virt-install 
