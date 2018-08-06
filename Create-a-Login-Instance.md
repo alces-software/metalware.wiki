@@ -10,11 +10,11 @@ Create a directory to store the Virtual Machine images:
 
 Download the virtual machine image:
 
-    wget 'https://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud.qcow2' -O  /opt/vm/login1.qcow
+    wget 'https://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud.qcow2' -O  /opt/vm/login1.qcow2
 
 Create the Meta-data file, by entering on the command line:
   
-    cat << EOF > /tmp/login1-meta-data
+    cat << EOF > /tmp/meta-data
     instance-id: iid-local01
     dsmode: local
     local-hostname: login1.mycluster.local
@@ -24,7 +24,7 @@ Create the Meta-data file, by entering on the command line:
 
 Create user-data file
   
-    cat << EOF > /tmp/login1-user-data
+    cat << EOF > /tmp/user-data
     #cloud-config
     system_info:
       default_user:
@@ -39,9 +39,16 @@ Create user-data file
      - ifconfig -a  > /dev/console
     EOF
 
+Ensure that the string "EOF" is not present in the files
+
+    vi /tmp/user-data
+    vi /tmp/meta-data
+
+Remove "EOF" strings. Then save and close.
+
 The meta-data and user-data must now be made available in an ISO image format:
   
-    genisoimage -o /opt/vm/login1-config.iso -V cidata -r -J /tmp/login1-meta-data /tmp/login1-user-data
+    genisoimage -o /opt/vm/login1-config.iso -V cidata -r -J /tmp/meta-data /tmp/user-data
 
 Now it is time to create the login virtual machine. Run the following command:
 
