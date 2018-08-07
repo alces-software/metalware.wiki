@@ -12,6 +12,8 @@ Download the virtual machine image:
 
     wget 'https://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud.qcow2' -O  /opt/vm/login1.qcow2
 
+## Setup Login1 Instance Configuration
+
 Create the Meta-data file, by entering on the command line:
   
     cat << EOF > /tmp/meta-data
@@ -50,6 +52,8 @@ The meta-data and user-data must now be made available in an ISO image format:
   
     genisoimage -o /opt/vm/login1-config.iso -V cidata -r -J /tmp/meta-data /tmp/user-data
 
+## Create the Login1 Instance
+
 Now it is time to create the login virtual machine. You will need to make a note of the IP address that is assigned to your login1 VM. 
 
 
@@ -67,16 +71,36 @@ Run the following command, then immediately run the subsequent command shown fur
 
     virsh console login1
 
-Having entered the previous command you will notice text output being displayed on your console/terminal. Keep an eye out for text that resembles the following:
+Having entered the previous command you will notice text output being displayed on your console/terminal. Keep an eye out for a line that resembles the following lines..:
 
-[   93.941888] cloud-init[824]: Cloud-init v. 0.7.9 running 'init' at Tue, 07 Aug 2018 10:31:00 +0000. Up 92.40 seconds.
-[   95.289734] cloud-init[824]: ci-info: +++++++++++++++++++++++++++++++Net device info++++++++++++++++++++++++++++++++
-[   95.295070] cloud-init[824]: ci-info: +--------+------+----------------+---------------+-------+-------------------+
-[   95.299521] cloud-init[824]: ci-info: | Device |  Up  |    Address     |      Mask     | Scope |     Hw-Address    |
-[   95.316388] cloud-init[824]: ci-info: +--------+------+----------------+---------------+-------+-------------------+
-[   95.320788] cloud-init[824]: ci-info: |  lo:   | True |   127.0.0.1    |   255.0.0.0   |   .   |         .         |
-[   95.347098] cloud-init[824]: ci-info: |  lo:   | True |       .        |       .       |   d   |         .         |
-[   95.351633] cloud-init[824]: ci-info: | eth0:  | True | 192.168.122.41 | 255.255.255.0 |   .   | 52:54:00:e7:c0:28 |
-[   95.378387] cloud-init[824]: ci-info: | eth0:  | True |       .        |       .       |   d   | 52:54:00:e7:c0:28 |
-[   95.382786] cloud-init[824]: ci-info: +--------+------+----------------+---------------+-------+-------------------+
+cloud-init[824]: ci-info: | Device |  Up  |    Address     |      Mask     | Scope |     Hw-Address    |
+cloud-init[824]: ci-info: 
+cloud-init[824]: ci-info: |  lo:   | True |   127.0.0.1    |   255.0.0.0   |   .   |         .         |
+cloud-init[824]: ci-info: |  lo:   | True |       .        |       .       |   d   |         .         |
+cloud-init[824]: ci-info: | eth0:  | True | 192.168.122.41 | 255.255.255.0 |   .   | 52:54:00:e7:c0:28 |
+cloud-init[824]: ci-info: | eth0:  | True |       .        |       .       |   d   | 52:54:00:e7:c0:28 |
 
+
+Look for the device **eth0** in the device column, and make a note of the IP address that appears in that row, shown beneath the **Address** column. In the case shown above, this is 192.168.122.41. This
+
+## Login to Login1 Instance
+
+Login as alces
+
+You can use SSH to login to your login1 instance from your VM host. 
+
+    ssh alces@<IP Address>
+
+Type **yes**, when asked 'Are you sure you want to continue connecting (yes/no)?' and you will now be logged in to your login1 VM. Because of the settings in the user-data file created at the start of this guide, no password prompt will appear.
+
+You can switch to the root user now, by entering the following command:
+
+    sudo su -
+
+Login as root
+
+You can also login to your login1 instance as root from your VM host using virsh:
+
+    virsh console login1
+
+Enter **root** as the username and the password set in the bootcmd: section of the user-data file, given at the start of this guide.
