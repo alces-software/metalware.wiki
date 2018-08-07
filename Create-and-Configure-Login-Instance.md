@@ -109,6 +109,9 @@ Enter **root** as the username and the password set in the bootcmd: section of t
 
 Login to your login1 instance as root as described above.
 
-Run the following command to download and install metalware
+Run the following command to download and install metalware. The following command assumes:
 
-    curl -sL http://git.io/metalware-installer | alces_OS=el7 alces_SOURCE_BRANCH='*version*' /bin/bash 
+1. The CentOS installation is CentOS 7 (as opposed to CentOS 6).
+2. 2018.3.0-rc2 is the Metalwear version to be installed.
+
+    curl -sL http://git.io/metalware-installer | alces_OS=el7 alces_SOURCE_BRANCH='2018.3.0-rc2' /bin/bash 
