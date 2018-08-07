@@ -73,12 +73,12 @@ Run the following command, then immediately run the subsequent command shown fur
 
 Having entered the previous command you will notice text output being displayed on your console/terminal. Keep an eye out for a line that resembles the following lines..:
 
-cloud-init[824]: ci-info: | Device |  Up  |    Address     |      Mask     | Scope |     Hw-Address    |
-cloud-init[824]: ci-info: 
-cloud-init[824]: ci-info: |  lo:   | True |   127.0.0.1    |   255.0.0.0   |   .   |         .         |
-cloud-init[824]: ci-info: |  lo:   | True |       .        |       .       |   d   |         .         |
-cloud-init[824]: ci-info: | eth0:  | True | 192.168.122.41 | 255.255.255.0 |   .   | 52:54:00:e7:c0:28 |
-cloud-init[824]: ci-info: | eth0:  | True |       .        |       .       |   d   | 52:54:00:e7:c0:28 |
+    cloud-init[824]: ci-info: | Device |  Up  |    Address     |      Mask     | Scope |     Hw-Address    |
+    cloud-init[824]: ci-info: 
+    cloud-init[824]: ci-info: |  lo:   | True |   127.0.0.1    |   255.0.0.0   |   .   |         .         |
+    cloud-init[824]: ci-info: |  lo:   | True |       .        |       .       |   d   |         .         |
+    cloud-init[824]: ci-info: | eth0:  | True | 192.168.122.41 | 255.255.255.0 |   .   | 52:54:00:e7:c0:28 |
+    cloud-init[824]: ci-info: | eth0:  | True |       .        |       .       |   d   | 52:54:00:e7:c0:28 |
 
 
 Look for the device **eth0** in the device column, and make a note of the IP address that appears in that row, shown beneath the **Address** column. In the case shown above, this is 192.168.122.41. This
