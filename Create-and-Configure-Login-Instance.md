@@ -107,6 +107,8 @@ Enter **root** as the username and the password set in the bootcmd: section of t
 
 ## Install Metalware
 
+Login to your login1 instance as root as described above.
+
 Run the following command to download and install metalware
 
     curl -sL http://git.io/metalware-installer | alces_OS=el7 alces_SOURCE_BRANCH='*version*' /bin/bash 
