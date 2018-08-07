@@ -81,7 +81,7 @@ Having entered the previous command you will notice text output being displayed 
     cloud-init[824]: ci-info: | eth0:  | True |       .        |       .       |   d   | 52:54:00:e7:c0:28 |
 
 
-Look for the device **eth0** in the device column, and make a note of the IP address that appears in that row, shown beneath the **Address** column. In the case shown above, this is 192.168.122.41. This
+Look for the device **eth0** in the device column, and make a note of the IP address that appears in that row, shown beneath the **Address** column. In the case shown above, this is 192.168.122.41.
 
 ## Login to Login1 Instance
 
@@ -104,3 +104,9 @@ You can also login to your login1 instance as root from your VM host using virsh
     virsh console login1
 
 Enter **root** as the username and the password set in the bootcmd: section of the user-data file, given at the start of this guide.
+
+## Install Metalware
+
+Run the following command to download and install metalware
+
+    curl -sL http://git.io/metalware-installer | alces_OS=el7 alces_SOURCE_BRANCH='*version*' /bin/bash 
