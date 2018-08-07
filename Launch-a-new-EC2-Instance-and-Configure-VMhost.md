@@ -64,7 +64,7 @@ Your launch of your new instance will commence and updates until it's availabili
 3. Locate your instance, then take a note of its public IP address. Using ssh, connect to the instance as follows:  
 4. ssh centos@<your instance's public ip address>  
   
-   Note: This assume's your private key is at stored in your home directory as: /home/<your username>/.ssh/id_rsa  
+   Note: This assume's your private key is at stored in your home directory as: /home/YOUR USERNAME/.ssh/id_rsa  
   
    If your private key is located elsewhere, use the following command:  
   
