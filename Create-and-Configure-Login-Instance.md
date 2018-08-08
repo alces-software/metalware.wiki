@@ -57,7 +57,7 @@ The meta-data and user-data must now be made available in an ISO image format:
 Now it is time to create the login virtual machine. You will need to make a note of the IP address that is assigned to your login1 VM. 
 
 
-Run the following command, then immediately run the subsequent command shown further below
+Run the following command:
 
     virt-install -n login1 -r 2048 \
         --os-type=linux \
@@ -68,6 +68,8 @@ Run the following command, then immediately run the subsequent command shown fur
         --vnc \
         --noautoconsole \
         --import
+
+Then  run the subsequent command shown further below
 
     virsh console login1
 
