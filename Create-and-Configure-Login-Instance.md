@@ -118,3 +118,40 @@ Run the following command to download and install metalware. The following comma
   
   
     curl -sL http://git.io/metalware-installer | alces_OS=el7 alces_SOURCE_BRANCH='2018.3.0-rc2' /bin/bash 
+
+Metalware installation is now complete.
+
+## Using Metalware for the First Time
+
+Either:
+
+Log out and then log back in again.
+
+     logout
+
+Or run the following command:
+
+    source /etc/profile.d/alces-metalware.sh
+
+Note that the command:
+
+    metal --help
+
+Is used to display helpful information for the use of Metalware.
+
+## Configuring Metal 
+
+Run the following command to set the metal repository:
+
+    metal repo use https://github.com/alces-software/metalware-repo-base.git
+
+Copy plugins into place:
+
+    mv /var/lib/metalware/repo/plugins/* /var/lib/metalware/plugins/
+
+Configure the Metalware domain
+
+    metal configure domain
+
+You will be prompted for configuration parameters:
+
