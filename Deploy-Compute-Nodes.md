@@ -1,8 +1,6 @@
 # Deploy Compute Nodes
 
-Consider the network that our login1 machine is operating on. That, which was specified in the **metal configure domain** step. We will now, build Compute Nodes that will appear on this network.
-
-The **metal hunter** utility, will _hunt_ for machines that appear on the network specified earlier, (which they will, once we have defined and launched them).
+Consider the network that our login1 machine is a member of. Compute Nodes will now be built and launched on this network. Once they are launched, the login1 machine will detect their presence and automatically configure them.
 
 Run the command:
 
