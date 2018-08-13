@@ -14,7 +14,7 @@ Download the virtual machine image:
 
 ## Setup Login1 Instance Configuration
 
-Create the Meta-data file, by entering on the command line:
+Create the Meta-data file, copy and past the following into your Console or Terminal and then press Enter.
   
     cat << EOF > /tmp/meta-data
     instance-id: iid-local01
@@ -24,7 +24,7 @@ Create the Meta-data file, by entering on the command line:
       - <your public key>
     EOF
 
-Create user-data file
+Create user-data file, copy and past the following into your Console or Terminal and then press Enter.
   
     cat << EOF > /tmp/user-data
     #cloud-config
@@ -40,13 +40,6 @@ Create user-data file
     runcmd:
      - ifconfig -a  > /dev/console
     EOF
-
-Ensure that the string "EOF" is not present in the files
-
-    vi /tmp/user-data
-    vi /tmp/meta-data
-
-Remove "EOF" strings. Then save and close.
 
 The meta-data and user-data must now be made available in an ISO image format:
   
@@ -155,3 +148,28 @@ Configure the Metalware domain
 
 You will be prompted for configuration parameters:
 
+External DNS server IP (3/62): Set this to the IP address of the DNS server used by the VMHost. To check this, open a termina/console/shell in your VMhost and type at the prompt:
+
+    nslookup
+
+You will notice that a new prompt appears ( the > "greater than" symbol ). Now type:
+
+    server
+
+In this case:
+
+    [root@master1 [ross-master] ~]# nslookup
+    > server
+    Default server: 10.101.0.1
+    Address: 10.101.0.1#53
+
+Which means the external DNS server IP is to be set to: 10.101.0.1
+
+    
+Root user SSH key (6/62): 
+
+Run
+
+    openssl passwd -1 <password>
+
+Where <password> is the plaintext password to be used as a root password at the domain level.
