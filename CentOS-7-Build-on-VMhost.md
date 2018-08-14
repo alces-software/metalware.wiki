@@ -40,10 +40,24 @@ Reboot your system:
 
     shutdown -r now
 
-Log in to your VMhost and confirm that it's hostname has been changed. You will either see this as part of the command promp, or you can check explicitally by running:
+Log in to your VMhost and confirm that the hostname has been successfully changed. You should see the new hostname you set as part of your command promot,but you can check explicitly by running:
 
     hostnamectl 
 
 The output will show "Static hostname: <hostname you set in step 5>"
 
-    
+## Install Virtualisation Packages
+
+The following packages are used specifically for administration of virtual machines.
+
+    yum -y groupinstall "Virtualization Platform" "Virtualization Tools"
+    yum -y install virt-viewer
+
+Start the Virtualisation service
+
+    systemctl start libvirtd
+
+Set the Virtualisation service to be started each time your VMhost is booted:
+
+    systemctl enable libvirtd
+
