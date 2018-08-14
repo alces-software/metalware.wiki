@@ -6,6 +6,10 @@ Complete a fresh installation of CentOS 7 on a physical machine.
 
 _CentOS 7 can be downloaded from: https://www.centos.org/download/_
 
+## Configuring your CentOS 7 Installation
+
+Login to your machine and make the following changes:
+
 Disable the NetworkManager:
 
     systemctl disable NetworkManager
