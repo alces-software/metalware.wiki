@@ -61,3 +61,13 @@ Set the Virtualisation service to be started each time your VMhost is booted:
 
     systemctl enable libvirtd
 
+Create a storage pool that libvirtd - the virtualisation service, will use for your virtual machines.
+
+    virsh pool-define-as local dir - - - - "/opt/ha/vm/"
+    virsh pool-build local
+    virsh pool-start local
+    virsh pool-autostart local
+
+Install Gnome Desktop
+
+    yum -y groupinstall "Gnome Desktop"
