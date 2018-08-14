@@ -4,8 +4,7 @@ Build and Configure the VMhost - the system that will host your login and comput
 
 1. Complete a fresh installation of CentOS 7 on a physical machine. 
 
-_CentOS 7 can be downloaded from: _
-    https://www.centos.org/download/
+CentOS 7 can be downloaded from: https://www.centos.org/download/
 
 2. Disable the NetworkManager:
 
