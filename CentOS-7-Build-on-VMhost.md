@@ -2,19 +2,19 @@
 
 Build and Configure the VMhost - the system that will host your login and compute node virtual machines.
 
-1. Complete a fresh installation of CentOS 7 on a physical machine. 
+Complete a fresh installation of CentOS 7 on a physical machine. 
 
 _CentOS 7 can be downloaded from: https://www.centos.org/download/_
 
-2. Disable the NetworkManager:
+Disable the NetworkManager:
 
     systemctl disable NetworkManager
 
-3. Confirm the system time and date is correct:
+Confirm the system time and date is correct:
 
     date
 
-4. Disable SELinux:
+Disable SELinux:
 
     vim /etc/sysconfig/selinux
 
@@ -24,15 +24,15 @@ Replace the string SELINUX=enforcing, to:
 
 Save and exit
 
-5. Set the system hostname:
+Set the system hostname:
 
     hostnamectl sethostname vmhost.alces.network
 
-6. Update the system:
+Update the system:
 
     yum -y update
 
-7. Reboot your system:
+Reboot your system:
 
     shutdown -r now
 
