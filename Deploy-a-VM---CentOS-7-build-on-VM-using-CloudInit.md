@@ -10,7 +10,7 @@ Change this to:
 
     ssh root@10.10.0.2
 
-Login to your VM host, as created from the steps shown in CentOS 7 Build on VMhost.
+## Log in to your VM host
 
     ssh <username>@<your VM host's IP address>
 
