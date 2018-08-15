@@ -51,7 +51,7 @@ The output will show "Static hostname: <hostname you set in step 5>"
 The following packages are used specifically for administration of virtual machines.
 
     yum -y groupinstall "Virtualization Platform" "Virtualization Tools"
-    yum -y install virt-viewer
+    yum -y install virt-viewer virt-install
 
 Start the Virtualisation service
 
