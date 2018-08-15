@@ -38,41 +38,15 @@ _Things to consider:_
 
 Now the Virtual Machine will power on and CentOS installer will run. This will be in text based mode. Follow the onscreen instructions until the installation is complete. In particular, ensure the following is set correctly:
 
-    * Network Configuration: set your hostname
+    * Network Configuration:
+        * Enable the network adapter that has been detected - "ensN" where N is an integer.
+        * Set the hostname
     * Installation source: local media
     * Time settings: timezone
     * Software selection: minimal install
 
-## Post CentOS 7 Installation
 
-### Verify VM Hostname
 
-After installation has finished, reboot your VM. You should see the system's hostname in the shell prompt. You can also confirm this by running the following command:
 
-    hostnamectl 
-
-And observing the output from this command, you should see:
-
-Static hostname: <hostname you set earlier>
-
-### Reconfigure VM virtual Network Adapter Interface
-
-List virtual network adapters:
-
-    ifconfig -a
-
-Two should appear one named 'lo' and another named 'ensN' where N represents an integer.
-
-Edit network script for this virtual adapter, so that it is active when the VM boots:
-
-    vim /etc/systemctl/network-scripts/ensN
-
-Change the following line:
-
-    ONBOOT=yes
-
-to
- 
-    ONBOOT=no
 
 
