@@ -39,7 +39,7 @@ _Things to consider:_
 Now the Virtual Machine will power on and CentOS installer will run. This will be in text based mode. Follow the onscreen instructions until the installation is complete. In particular, ensure the following is set correctly:
 
     * Network Configuration:
-        * Enable the network adapter that has been detected - "ensN" where N is an integer.
+        * Enable the network adapter that has been detected, "ensN" ( N is an integer).
         * Set the hostname
     * Installation source: local media
     * Time settings: timezone
