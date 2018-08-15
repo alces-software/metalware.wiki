@@ -72,9 +72,9 @@ Make a note of the IP address assigned to your virtual machine. It should be 192
 
     virsh net-dhcp-leases default
 
-You will see a table, which includes an IP address Column and a Hostname column. The IP address you need will be the IP address that is in the same row as the hostname, that matches that which you have used for your Virtual Machine. (This was defined earlier in the meta-data file).
+You will see a table, which includes an IP address Column and a Hostname column. The IP address you need will be the IP address that is in the same row as the hostname, that matches that which you have used for your Virtual Machine. (This was defined earlier in the meta-data file: **/tmp/meta-data** using the **local-hostname** setting).
 
-## Access Virtual Machine
+## Access your Virtual Machine
 
 Run either the following command to view the output of your virtual machine:
 
