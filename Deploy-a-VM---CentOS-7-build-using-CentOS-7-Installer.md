@@ -22,8 +22,8 @@ Run the following command to Create your VM:
 
 _Replace the arguments to the options shown in angle brackets <> by what is suitable for your system_
 
-_Things to consider:_
-   _size=<Size in GBs> is the size in GBs of the virtual machine image that will be created. Ensure the size option is set to a value that will allow enough room for you to deploy at least four other nodes. _
+_Note:
+   size=<Size in GBs> is the size in GBs of the virtual machine image that will be created. Ensure the size option is set to a value that will allow enough room for you to deploy at least four other nodes._
 
     virt-install --name <vmname> \
                  --ram=2048 \
