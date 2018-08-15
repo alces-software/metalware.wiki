@@ -65,7 +65,7 @@ Two should appear one named 'lo' and another named 'ensN' where N represents an 
 
 Edit network script for this virtual adapter, so that it is active when the VM boots:
 
-    vim /etc/systemctl/network-scripts/enxN
+    vim /etc/systemctl/network-scripts/ensN
 
 Change the following line:
 
