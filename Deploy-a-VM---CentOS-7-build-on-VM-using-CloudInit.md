@@ -16,9 +16,9 @@ Login to your VM host, as created from the steps shown in CentOS 7 Build on VMho
 
     wget 'https://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud.qcow2' -O  /opt/vm/<your VM Name>.qcow2
 
-## Create Cloud-Init DataSource files
+## Create Cloud-Init Datasource files
 
-The Cloud-Init dataSource files contain configuration data. When your VM is powered on, cloud-init runs and uses these files to make operating system changes. 
+The Cloud-Init datasource files contain configuration data. When your VM is powered on, the cloud-init service runs and uses these files to make operating system configuration changes. 
 
 ### Create meta-data file 
 
@@ -50,7 +50,7 @@ The Cloud-Init dataSource files contain configuration data. When your VM is powe
 
 ### Create ISO image file
 
-The configuration files with their data will be presented to the virtualmachine when it boots as an ISO image.
+The configuration data defined above will be presented to the VM when it boots, as an ISO image.
 
     genisoimage -o /opt/vm/<Your VM name>-config.iso -V cidata -r -J /tmp/meta-data /tmp/user-data
 
@@ -68,13 +68,13 @@ Run the following command to create and launch the virtual machine.
         --noautoconsole \
         --import
 
-Make a note of the IP address assigned to your virtual machine. It should be 192.168.122.n, where n represents some integer between 2 and 254 (inclusive). This should have been output to your display. If you are unable to see this, you can find the IP address as follows:
+Take note of the IP address assigned to your virtual machine. This should have appeared on your display. If you are unable to see this, you can find the IP address as follows:
 
     virsh net-dhcp-leases default
 
-You will see a table, which includes an IP address Column and a Hostname column. The IP address you need will be the IP address that is in the same row as the hostname, that matches that which you have used for your Virtual Machine. (This was defined earlier in the meta-data file: **/tmp/meta-data** using the **local-hostname** setting).
+You will see a table, which includes an IP address column and a hostname column. The IP address you need will be the IP address that is in the same row as the hostname, that matches that which you have used for your Virtual Machine. (This was defined earlier in the meta-data file: **/tmp/meta-data** using the **local-hostname** setting).
 
-## Access your Virtual Machine
+## Login to your Virtual Machine
 
 Run either the following command to view the output of your virtual machine:
 
