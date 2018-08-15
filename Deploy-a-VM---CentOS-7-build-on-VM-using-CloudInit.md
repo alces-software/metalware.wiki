@@ -70,7 +70,7 @@ Run the following command to create and launch the virtual machine.
 
 Make a note of the IP address assigned to your virtual machine. It should be 192.168.122.n, where n represents some integer between 2 and 254 (inclusive). This should have been output to your display. If you are unable to see this, you can find the IP address as follows:
 
-    virsh net-dhcpd-leases default
+    virsh net-dhcp-leases default
 
 You will see a table, which includes an IP address Column and a Hostname column. The IP address you need will be the IP address that is in the same row as the hostname, that matches that which you have used for your Virtual Machine. (This was defined earlier in the meta-data file).
 
