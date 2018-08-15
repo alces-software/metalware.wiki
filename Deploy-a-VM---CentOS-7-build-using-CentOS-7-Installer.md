@@ -45,6 +45,8 @@ Now the Virtual Machine will power on and CentOS installer will run. This will b
 
 ## Post CentOS 7 Installation
 
+### Verify VM Hostname
+
 After installation has finished, reboot your VM. You should see the system's hostname in the shell prompt. You can also confirm this by running the following command:
 
     hostnamectl 
@@ -53,7 +55,7 @@ And observing the output from this command, you should see:
 
 Static hostname: <hostname you set earlier>
 
-Update the network script for the device that you are using for networking.
+### Reconfigure VM virtual Network Adapter Interface
 
 List virtual network adapters:
 
@@ -61,11 +63,11 @@ List virtual network adapters:
 
 Two should appear one named 'lo' and another named 'ensN' where N represents an integer.
 
-Reconfigure the network script for this virtual adapter, so that it is active when the VM boots:
+Edit network script for this virtual adapter, so that it is active when the VM boots:
 
     vim /etc/systemctl/network-scripts/enxN
 
-Change:
+Change the following line:
 
     ONBOOT=yes
 
