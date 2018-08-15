@@ -1,6 +1,8 @@
 # Deploy a VM - CentOS 7 build on VM using CloudInit
 
-_Remember to replace configuration arguments enclosed in angular brackets (< >) in this guide with the settings specific to your environment, e.g. if the IP address for your VM host is 10.10.0.2, then for the instruction:
+_Remember to replace configuration arguments enclosed in angular brackets (< >) in this guide with the settings specific to your environment_
+ 
+_e.g. if the IP address for your VM host is 10.10.0.2, then for the instruction:_
 
     ssh root@<your VM host's IP address>
 
