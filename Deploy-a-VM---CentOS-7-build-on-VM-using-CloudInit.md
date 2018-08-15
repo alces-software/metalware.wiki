@@ -4,15 +4,15 @@ Login to your VM host, as created from the steps shown in CentOS 7 Build on VMho
 
 ssh <username>@<your VM host>
 
-# Obtain Virtual Machine disk Image file
+## Obtain Virtual Machine disk Image file
 
     wget 'https://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud.qcow2' -O  /opt/vm/<your VM Name>.qcow2
 
-# Create Cloud-Init DataSource files
+## Create Cloud-Init DataSource files
 
 The Cloud-Init dataSource files contain configuration data. When your VM is powered on, cloud-init runs and uses these files to make operating system changes. 
 
-Create meta-data file 
+### Create meta-data file 
 
     cat << EOF > /tmp/meta-data
     instance-id: iid-local01
@@ -23,7 +23,7 @@ Create meta-data file
           <sha rsa public key goes here>
     EOF
 
-Create user-data file
+### Create user-data file
 
     cat << EOF > /tmp/user-data
     #cloud-config
@@ -40,13 +40,15 @@ Create user-data file
      - ifconfig -a  > /dev/console
     EOF
 
-Create ISO 
+### Create ISO image file
 
 The configuration files with their data will be presented to the virtualmachine when it boots as an ISO image.
 
     genisoimage -o /opt/vm/<Your VM name>-config.iso -V cidata -r -J /tmp/meta-data /tmp/user-data
 
-# Create and Launch Virtual Machine
+## Create and Launch Virtual Machine
+
+Run the following command to create and launch the virtual machine. 
 
     virt-install -n *login1* -r 2048 \
         --os-type=linux \
@@ -57,3 +59,17 @@ The configuration files with their data will be presented to the virtualmachine 
         --vnc \
         --noautoconsole \
         --import
+
+Make a note of the IP address assigned to your virtual machine. It should be 192.168.122.n, where n represents some integer between 2 and 254 (inclusive).
+
+## Access Virtual Machine
+
+   
+
+Run either the following command to view the output of your virtual machine:
+
+    virsh console <Your VM name>
+
+or connect over SSH
+
+    ssh <username>@<IP of your VM>
