@@ -1,8 +1,16 @@
 # Deploy a VM - CentOS 7 build on VM using CloudInit
 
+_Remember to replace configuration arguments enclosed in angular brackets (< >) in this guide with the settings specific to your environment, e.g. if the IP address for your VM host is 10.10.0.2, then for the instruction:
+
+    ssh root@<your VM host's IP address>
+
+Change this to:
+
+    ssh root@10.10.0.2
+
 Login to your VM host, as created from the steps shown in CentOS 7 Build on VMhost.
 
-ssh <username>@<your VM host>
+    ssh <username>@<your VM host's IP address>
 
 ## Obtain Virtual Machine disk Image file
 
@@ -29,13 +37,13 @@ The Cloud-Init dataSource files contain configuration data. When your VM is powe
     #cloud-config
     system_info:
       default_user:
-        name: **<username>**
+        name: <username>
         lock_passwd: true
         groups: [wheel, adm, systemd-journal]
         sudo: ["ALL=(ALL) NOPASSWD:ALL"]
         shell: /bin/bash
     bootcmd:
-     - echo 'root:**<password>**' | chpasswd
+     - echo 'root:<password>' | chpasswd
     runcmd:
      - ifconfig -a  > /dev/console
     EOF
@@ -50,7 +58,7 @@ The configuration files with their data will be presented to the virtualmachine 
 
 Run the following command to create and launch the virtual machine. 
 
-    virt-install -n *login1* -r 2048 \
+    virt-install -n <your VM name> -r 2048 \
         --os-type=linux \
         --os-variant=rhel7 \
         --disk /opt/vm/<Your VM name>.qcow2,device=disk,bus=virtio \
@@ -60,11 +68,13 @@ Run the following command to create and launch the virtual machine.
         --noautoconsole \
         --import
 
-Make a note of the IP address assigned to your virtual machine. It should be 192.168.122.n, where n represents some integer between 2 and 254 (inclusive).
+Make a note of the IP address assigned to your virtual machine. It should be 192.168.122.n, where n represents some integer between 2 and 254 (inclusive). This should have been output to your display. If you are unable to see this, you can find the IP address as follows:
+
+    virsh net-dhcpd-leases default
+
+You will see a table, which includes an IP address Column and a Hostname column. The IP address you need will be the IP address that is in the same row as the hostname, that matches that which you have used for your Virtual Machine. (This was defined earlier in the meta-data file).
 
 ## Access Virtual Machine
-
-   
 
 Run either the following command to view the output of your virtual machine:
 
@@ -72,4 +82,4 @@ Run either the following command to view the output of your virtual machine:
 
 or connect over SSH
 
-    ssh <username>@<IP of your VM>
+    ssh <username>@<IP address of your VM>
