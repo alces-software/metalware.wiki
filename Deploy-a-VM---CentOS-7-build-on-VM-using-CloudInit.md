@@ -18,7 +18,7 @@ Change this to:
 
 Run the following commands. These contain information that will be used by subsequent commands. 
 
-_Do set your username, to one that is preferable to you! e.g. ACCOUNT_USERNAME="clive"
+_Do set your username, to one that is preferable to you! e.g. ACCOUNT_USERNAME="clive"_
 
     VM_NAME="login1"
     VM_FQDN="login1.cluster.local"
