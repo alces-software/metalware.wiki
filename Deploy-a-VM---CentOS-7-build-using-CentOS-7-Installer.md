@@ -4,6 +4,12 @@ Login to your VM host, as created from the steps shown in [CentOS 7 Build on VMh
 
     ssh <username>@<your VM host>
 
+# Set Shell Variables
+
+Run the following commands. These provide information that will be used by subsequent commands. 
+
+    VM_NAME="login1"
+
 ## Obtain CentOS 7 image for your VM.
 
 In the steps shown here, an CentOS ISO image is download from the centos.org official website on to the VM host.
@@ -25,10 +31,10 @@ _Replace the arguments to the options shown in angle brackets <> by what is suit
 _Note:
    size=<Size in GBs> is the size in GBs of the virtual machine image that will be created. Ensure the size option is set to a value that will allow enough room for you to deploy at least four other nodes._
 
-    virt-install --name <vmname> \
+    virt-install --name $VM_NAME \
                  --ram=2048 \
                  --vcpus=1 \
-                 --file /opt/vm/<name of VM image file>.qcow2,size=<Size in GBs> \
+                 --file /opt/vm/$VM_NAME.qcow2,size=<Size in GBs> \
                  --os-type=linux \ 
                  --extra-args="console=tty0" \
                  -v --graphics=none \
