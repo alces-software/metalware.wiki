@@ -1,4 +1,4 @@
-# Basic Cluster build with Metalwear
+# Basic Cluster build with Metalware
 
 1. [CentOS 7 build on VMhost](https://github.com/alces-software/metalware/wiki/CentOS-7-Build-on-VMhost)
 2. Deploy a VM 
