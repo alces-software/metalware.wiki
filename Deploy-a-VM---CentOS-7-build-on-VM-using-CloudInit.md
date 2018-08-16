@@ -21,6 +21,7 @@ Run the following commands. These contain information that will be used by subse
 _Do set your username, to one that is preferable to you! e.g. ACCOUNT_USERNAME="clive"
 
     VM_NAME="login1"
+    VM_FQDN="login1.cluster.local"
     ACCOUNT_USERNAME="<your username>"
     VM_ROOT_PASSWORD="<root password to use in your VM>"
 
@@ -37,16 +38,17 @@ The Cloud-Init datasource files contain configuration data. When your VM is powe
     cat << EOF > /tmp/meta-data
     instance-id: iid-local01
     dsmode: local
-    local-hostname: login1
     public-keys:
         - ssh-rsa
-            **PASTE YOUR SSH PUBLIC KEY HERE>**
+            **PASTE YOUR SSH PUBLIC KEY HERE**
     EOF
 
 ### Create user-data file
 
     cat << EOF > /tmp/user-data
     #cloud-config
+    fqdn: $VM_FQDN
+    preserve_hostname: false
     system_info:
       default_user:
         name: $ACCOUNT_USERNAME
