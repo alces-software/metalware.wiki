@@ -9,6 +9,7 @@ Login to your VM host, as created from the steps shown in [CentOS 7 Build on VMh
 Run the following commands. These provide information that will be used by subsequent commands. 
 
     VM_NAME="login1"
+    DISK_SIZE="50"
 
 ## Obtain CentOS 7 image for your VM.
 
@@ -34,7 +35,7 @@ _Note:
     virt-install --name $VM_NAME \
                  --ram=2048 \
                  --vcpus=1 \
-                 --file /opt/vm/$VM_NAME.qcow2,size=<Size in GBs> \
+                 --file /opt/vm/$VM_NAME.qcow2,size=$DISK_SIZE \
                  --os-type=linux \ 
                  --extra-args="console=tty0" \
                  -v --graphics=none \
