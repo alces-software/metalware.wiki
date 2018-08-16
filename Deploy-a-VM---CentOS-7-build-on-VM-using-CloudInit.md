@@ -24,6 +24,7 @@ _Do set your username, to one that is preferable to you! e.g. ACCOUNT_USERNAME="
     VM_FQDN="login1.cluster.local"
     ACCOUNT_USERNAME="<your username>"
     VM_ROOT_PASSWORD="<root password to use in your VM>"
+    VM_DISK_SIZE="50"
 
 ## Obtain Virtual Machine disk Image file
 
@@ -75,7 +76,7 @@ Run the following command to create and launch the virtual machine.
     virt-install -n $VM_NAME -r 2048 \
         --os-type=linux \
         --os-variant=rhel7 \
-        --disk /opt/vm/$VM_NAME.qcow2,device=disk,bus=virtio \
+        --disk /opt/vm/$VM_NAME.qcow2,device=disk,bus=virtio,size=$VM_DISK_SIZE \
         --disk path=/opt/vm/$VM_NAME-config.iso,device=cdrom \
         -w network=default,model=virtio \
         --vnc \
