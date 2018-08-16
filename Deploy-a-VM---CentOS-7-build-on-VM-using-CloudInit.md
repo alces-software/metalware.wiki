@@ -60,11 +60,13 @@ The configuration data defined above will be presented to the VM when it boots, 
 
 Run the following command to create and launch the virtual machine. 
 
+    VM_NAME="login1"
+    
     virt-install -n <your VM name> -r 2048 \
         --os-type=linux \
         --os-variant=rhel7 \
-        --disk /opt/vm/<Your VM name>.qcow2,device=disk,bus=virtio \
-        --disk path=/opt/vm/<Your VM name>-config.iso,device=cdrom \
+        --disk /opt/vm/$VM_NAME.qcow2,device=disk,bus=virtio \
+        --disk path=/opt/vm/$VM_NAME-config.iso,device=cdrom \
         -w network=default,model=virtio \
         --vnc \
         --noautoconsole \
@@ -85,3 +87,13 @@ Run either the following command to view the output of your virtual machine:
 or connect over SSH
 
     ssh <username>@<IP address of your VM>
+
+## Post Installation
+
+Cloud-Init does not need to run again and should now be disabled.
+
+    touch /etc/cloud/cloud-init.disabled
+
+Set the hostname permanently, so that it is no longer dependent on Cloud-Init:
+
+    hostnamectl set-hostname `hostname -f`
