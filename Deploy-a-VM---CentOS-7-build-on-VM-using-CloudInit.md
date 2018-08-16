@@ -72,7 +72,7 @@ The configuration data defined above will be presented to the VM when it boots, 
 
 Run the following command to create and launch the virtual machine. 
     
-    virt-install -n $VM_NAME-r 2048 \
+    virt-install -n $VM_NAME -r 2048 \
         --os-type=linux \
         --os-variant=rhel7 \
         --disk /opt/vm/$VM_NAME.qcow2,device=disk,bus=virtio \
