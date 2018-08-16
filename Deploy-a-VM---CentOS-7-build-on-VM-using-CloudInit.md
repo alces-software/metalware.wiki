@@ -14,7 +14,7 @@ Change this to:
 
     ssh <username>@<your VM host's IP address>
 
-# Set Shell Variables
+## Set Shell Variables
 
 Run the following commands. These contain information that will be used by subsequent commands. 
 
