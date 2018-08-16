@@ -4,7 +4,7 @@ _Remember to replace configuration arguments enclosed in angular brackets (< >) 
  
 _e.g. if the IP address for your VM host is 10.10.0.2, then for the instruction:_
 
-    ssh root@<your VM host's IP address>
+    ssh root@<your VM host's IP address> 
 
 Change this to:
 
@@ -14,9 +14,19 @@ Change this to:
 
     ssh <username>@<your VM host's IP address>
 
+# Set Shell Variables
+
+Run the following commands. These contain information that will be used by subsequent commands. 
+
+_Do set your username, to one that is preferable to you! e.g. ACCOUNT_USERNAME="clive"
+
+    VM_NAME="login1"
+    ACCOUNT_USERNAME="<your username>"
+    VM_ROOT_PASSWORD="<root password to use in your VM>"
+
 ## Obtain Virtual Machine disk Image file
 
-    wget 'https://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud.qcow2' -O  /opt/vm/<your VM Name>.qcow2
+    wget 'https://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud.qcow2' -O  /opt/vm/$VM_NAME.qcow2
 
 ## Create Cloud-Init Datasource files
 
@@ -27,10 +37,10 @@ The Cloud-Init datasource files contain configuration data. When your VM is powe
     cat << EOF > /tmp/meta-data
     instance-id: iid-local01
     dsmode: local
-    local-hostname: <hostname of your VM>
+    local-hostname: login1
     public-keys:
         - ssh-rsa
-          <sha rsa public key goes here>
+            **PASTE YOUR SSH PUBLIC KEY HERE>**
     EOF
 
 ### Create user-data file
@@ -39,13 +49,13 @@ The Cloud-Init datasource files contain configuration data. When your VM is powe
     #cloud-config
     system_info:
       default_user:
-        name: <username>
+        name: $ACCOUNT_USERNAME
         lock_passwd: true
         groups: [wheel, adm, systemd-journal]
         sudo: ["ALL=(ALL) NOPASSWD:ALL"]
         shell: /bin/bash
     bootcmd:
-     - echo 'root:<password>' | chpasswd
+     - echo 'root:$VM_ROOT_PASSWORD' | chpasswd
     runcmd:
      - ifconfig -a  > /dev/console
     EOF
@@ -54,15 +64,13 @@ The Cloud-Init datasource files contain configuration data. When your VM is powe
 
 The configuration data defined above will be presented to the VM when it boots, as an ISO image.
 
-    genisoimage -o /opt/vm/<Your VM name>-config.iso -V cidata -r -J /tmp/meta-data /tmp/user-data
+    genisoimage -o /opt/vm/$VM_NAME-config.iso -V cidata -r -J /tmp/meta-data /tmp/user-data
 
 ## Create and Launch Virtual Machine
 
 Run the following command to create and launch the virtual machine. 
-
-    VM_NAME="login1"
     
-    virt-install -n <your VM name> -r 2048 \
+    virt-install -n $VM_NAME-r 2048 \
         --os-type=linux \
         --os-variant=rhel7 \
         --disk /opt/vm/$VM_NAME.qcow2,device=disk,bus=virtio \
@@ -82,7 +90,7 @@ You will see a table, which includes an IP address column and a hostname column.
 
 Run either the following command to view the output of your virtual machine:
 
-    virsh console <Your VM name>
+    virsh console $VM_NAME
 
 or connect over SSH
 
