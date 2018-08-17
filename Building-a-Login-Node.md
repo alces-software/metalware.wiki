@@ -18,3 +18,7 @@ Run the following commands. These contain information that will be used by subse
 Download and Install Metalware
 
     curl -sL http://git.io/metalware-installer | alces_OS=el7 alces_SOURCE_BRANCH='$dl_version' /bin/bash 
+
+Set the Metalware Repository
+
+    metal repo use https://github.com/alces-software/metalware-repo-base.git
