@@ -71,3 +71,7 @@ Create a storage pool that libvirtd - the virtualisation service, will use for y
 Install Gnome Desktop
 
     yum -y groupinstall "Gnome Desktop"
+
+Proceed to the next phase:
+
+[Building a Login Node](https://github.com/alces-software/metalware/wiki/Building-a-Login-Node)
