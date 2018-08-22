@@ -74,4 +74,4 @@ Install Gnome Desktop
 
 Proceed to the next phase:
 
-[Building a Login Node](https://github.com/alces-software/metalware/wiki/Building-a-Login-Node)
+[Deploying Your First VM](https://github.com/alces-software/metalware/wiki/Deploying-Your-First-VM)
