@@ -20,11 +20,18 @@ Run the following commands. These contain information that will be used by subse
 
 _Do set your username, to one that is preferable to you! e.g. ACCOUNT_USERNAME="clive"_
 
-    VM_NAME="login1"
-    VM_FQDN="login1.cluster.local"
-    ACCOUNT_USERNAME="<your username>"
-    VM_ROOT_PASSWORD="<root password to use in your VM>"
-    VM_DISK_SIZE="50"
+Copy these lines and paste them on to your console/terminal individually:
+
+    VM_NAME="login1" 
+
+    VM_FQDN="login1.cluster.local" 
+
+    ACCOUNT_USERNAME="<your username>" 
+
+    VM_ROOT_PASSWORD="<root password to use in your VM>" 
+
+    VM_DISK_SIZE="50" 
+
 
 ## Obtain Virtual Machine disk Image file
 
