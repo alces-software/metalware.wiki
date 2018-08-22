@@ -41,7 +41,7 @@ Capacity of the virtual disk image for your virtual machine:
     VM_DISK_SIZE="50" 
 
 
-## Obtain Virtual Machine disk Image file
+## Obtain the Virtual Machine Disk Image File
 
     wget 'https://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud.qcow2' -O  /opt/vm/$VM_NAME.qcow2
 
