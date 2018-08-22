@@ -40,6 +40,10 @@ Capacity of the virtual disk image for your virtual machine:
 
     VM_DISK_SIZE="50" 
 
+Your SSH *public* key
+
+    SSH_PUBLIC_KEY="<public key you wish to use for authentication>"
+
 
 ## Obtain the Virtual Machine Disk Image File
 
@@ -56,7 +60,7 @@ The Cloud-Init datasource files contain configuration data. When your VM is powe
     dsmode: local
     public-keys:
         - ssh-rsa
-            **PASTE YOUR SSH PUBLIC KEY HERE**
+            $SSH_PUBLIC_KEY
     EOF
 
 ### Create user-data file
