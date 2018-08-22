@@ -18,7 +18,7 @@ Change this to:
 
 Run the following commands. These contain information that will be used by subsequent commands. 
 
-Copy each lines and paste them on to your console/terminal individually:
+Copy each line and paste it in to your terminal/console.
 
 The name of the virtual machine you will create:
 
