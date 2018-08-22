@@ -20,15 +20,25 @@ Run the following commands. These contain information that will be used by subse
 
 _Do set your username, to one that is preferable to you! e.g. ACCOUNT_USERNAME="clive"_
 
-Copy these lines and paste them on to your console/terminal individually:
+Copy each lines and paste them on to your console/terminal individually:
+
+the name of the virtual machine you will create:
 
     VM_NAME="login1" 
 
+The Fully Qualified Domain Name of the virtual machine you will create:
+
     VM_FQDN="login1.cluster.local" 
+
+Your username for logging in to your virtual machine:
 
     ACCOUNT_USERNAME="<your username>" 
 
+Root password for your virtual machine:
+
     VM_ROOT_PASSWORD="<root password to use in your VM>" 
+
+Capacity of the virtual disk image for your virtual machine:
 
     VM_DISK_SIZE="50" 
 
