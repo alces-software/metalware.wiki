@@ -18,11 +18,9 @@ Change this to:
 
 Run the following commands. These contain information that will be used by subsequent commands. 
 
-_Do set your username, to one that is preferable to you! e.g. ACCOUNT_USERNAME="clive"_
-
 Copy each lines and paste them on to your console/terminal individually:
 
-the name of the virtual machine you will create:
+The name of the virtual machine you will create:
 
     VM_NAME="login1" 
 
